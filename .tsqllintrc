@@ -1,0 +1,31 @@
+{
+    "rules": {
+        "conditional-begin-end": "off",
+        "cross-database-transaction": "off",
+        "data-compression": "off",
+        "data-type-length": "error",
+        "delete-where": "error",
+        "disallow-cursors": "error",
+        "full-text": "off",
+        "information-schema": "off",
+        "keyword-capitalization": "error",
+        "linked-server": "error",
+        "multi-table-alias": "error",
+        "named-constraint": "off",
+        "non-sargable": "off",
+        "object-property": "off",
+        "print-statement": "off",
+        "schema-qualify": "error",
+        "select-star": "error",
+        "semicolon-termination": "error",
+        "set-ansi": "off",
+        "set-nocount": "off",
+        "set-quoted-identifier": "off",
+        "set-transaction-isolation-level": "off",
+        "set-variable": "off",
+        "unicode-string": "off",
+        "update-where": "error",
+        "upper-lower": "off"
+    },
+    "compatability-level": 150
+}

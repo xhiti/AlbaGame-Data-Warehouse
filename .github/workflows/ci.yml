@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint T-SQL
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: tsqllint
+        run: npx --yes tsqllint@1.15.3 -c .tsqllintrc sql tests
+
+  build-and-test:
+    name: Build and test (SQL Server ${{ matrix.sql-server }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sql-server: ["2019", "2022"]
+    env:
+      MSSQL_TAG: ${{ matrix.sql-server }}-latest
+      MSSQL_SA_PASSWORD: Ci_only_${{ github.run_id }}_Aa1
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Start SQL Server
+        run: |
+          docker compose up -d
+          docker compose exec -T mssql bash /workspace/scripts/sql.sh wait
+
+      - name: Build the source database and the warehouse
+        run: docker compose exec -T mssql bash /workspace/scripts/sql.sh build
+
+      - name: Run the tests
+        run: docker compose exec -T mssql bash /workspace/scripts/sql.sh test
+
+      - name: SQL Server log
+        if: failure()
+        run: docker compose logs --tail 200 mssql
+
+      - name: Stop SQL Server
+        if: always()
+        run: docker compose down --volumes
