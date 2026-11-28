@@ -124,8 +124,8 @@ count of every fact:
 | `dw.fact_sales_daily` | 5,764 | 48.4 % |
 | `agg.fact_sales_lifetime` | 2,716 | 22.8 % |
 
-With this seed a customer rarely buys the same product, or two products of the same category and
-supplier, in the same store on the same day. Rolling customers up to cities or products up to
-categories therefore merges almost nothing, and those two aggregates would not be worth keeping in
-production. Dropping the product or the date dimension is what compresses the data. On a real
+With this seed it is rare for two customers from the same city to buy the same product in the same
+store on the same day, or for one customer to buy two products of the same category and supplier
+there. Rolling customers up to cities or products up to categories therefore merges almost nothing,
+and those two aggregates would not be worth keeping in production. Dropping the product or the date dimension is what compresses the data. On a real
 retailer's volumes the numbers would differ; the method for deciding is the same.
