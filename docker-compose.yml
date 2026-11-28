@@ -1,0 +1,19 @@
+# Local SQL Server for building and testing the warehouse.
+# Starting this container means accepting the SQL Server licence terms
+# (ACCEPT_EULA=Y). The Developer edition is free for non-production use.
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:${MSSQL_TAG:-2022-latest}
+    container_name: albagame-dw-mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - .:/workspace:ro
+      - mssql-data:/var/opt/mssql
+
+volumes:
+  mssql-data:

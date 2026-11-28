@@ -1,0 +1,18 @@
+# Local configuration
+.env
+
+# SQL Server artefacts
+*.bak
+*.mdf
+*.ldf
+*.dacpac
+*.bacpac
+
+# Tooling
+node_modules/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

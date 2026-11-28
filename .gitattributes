@@ -1,0 +1,7 @@
+# Normalise line endings. The shell script runs inside a Linux container, so it
+# must keep LF even when the repository is checked out on Windows.
+* text=auto eol=lf
+
+*.sql text eol=lf
+*.sh  text eol=lf
+*.pdf binary
