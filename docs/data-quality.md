@@ -105,7 +105,10 @@ sized by a variable and the window length should be a parameter.
 | Range | found | found | - | - | none |
 | Peer | found | found | found | found | none |
 | Spike | found | found | found | found | none |
-| Dispersion | found | found | found | found | some, by design |
+| Dispersion | found | found | found | found | 40 of 11,920 prices (0.3 %) |
+
+The spike check suggests 488.95, 141.57, 382.12 and 70.27 as replacements, each inside the normal
+discount band of its product.
 
 `tests/050_data_quality.sql` asserts this table; for the dispersion check it asserts that all four
 errors are found and that fewer than 2 % of all prices are flagged. Run the checks and inspect the

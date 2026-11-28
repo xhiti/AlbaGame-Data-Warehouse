@@ -114,12 +114,18 @@ reader sees the old aggregate or the new one, never a half-built one.
 
 An aggregate pays for itself only if it is much smaller than the table it summarises. That depends on
 how dense the data is at the new grain, not on how many levels were removed. The build prints the row
-count of every fact so the effect can be seen directly:
+count of every fact:
 
-```bash
-docker compose exec -T mssql bash /workspace/scripts/sql.sh build
-```
+| Table | Rows | Share of the atomic fact |
+| --- | ---: | ---: |
+| `dw.fact_sales` | 11,920 | 100 % |
+| `agg.fact_sales_by_category_supplier` | 11,861 | 99.5 % |
+| `agg.fact_sales_by_city` | 11,799 | 99.0 % |
+| `dw.fact_sales_daily` | 5,764 | 48.4 % |
+| `agg.fact_sales_lifetime` | 2,716 | 22.8 % |
 
-With this seed, most customers buy a given product in a given store at most once a day, so rolling
-customers up to cities merges few rows, while dropping the date dimension merges most of them. On a
-real retailer's volumes the picture would differ; the method for deciding is the same.
+With this seed a customer rarely buys the same product, or two products of the same category and
+supplier, in the same store on the same day. Rolling customers up to cities or products up to
+categories therefore merges almost nothing, and those two aggregates would not be worth keeping in
+production. Dropping the product or the date dimension is what compresses the data. On a real
+retailer's volumes the numbers would differ; the method for deciding is the same.

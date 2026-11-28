@@ -202,9 +202,25 @@ ORDER BY m.year_month;
 
 The rest are in [`sql/06_analytics/sample_queries.sql`](sql/06_analytics/sample_queries.sql).
 
+### What the data-quality checks find
+
+The seed hides four wrong prices among 11,920 order lines. This is the output of the build:
+
+| Check | Findings | Planted errors among them |
+| --- | ---: | ---: |
+| Range | 2 | 2 |
+| Peer consistency | 4 | 4 |
+| Spike | 4 | 4 |
+| Dispersion | 44 | 4 |
+
+The three deterministic checks flag the planted errors and nothing else. The dispersion check is a 95 %
+prediction interval, so it also flags 40 honest tail values (0.3 % of all prices) for review. Leaving
+the four suspect lines out moves reported revenue from 2,579,219.78 to 2,573,792.08.
+
 ## Testing and CI
 
-The tests are plain T-SQL: one small assertion procedure, and scripts that throw on the first failure.
+The tests are plain T-SQL: one small assertion procedure and 78 assertions that throw on the first
+failure.
 
 | Script | What it proves |
 | --- | --- |
